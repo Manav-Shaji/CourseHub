@@ -68,9 +68,11 @@ function Navbar({ cartCount, wishlistCount, enrolledCount }) {
               >
                 {user ? (
                   <>
-                    {user.role === "admin" && (
-                      <NavDropdown.Item as={Link} to="/admin">
-                        Manage courses
+                    {["admin", "seller"].includes(user.role) && (
+                      <NavDropdown.Item
+                        as={Link}
+                        to="/instructor/dashboard">
+                        Instructor dashboard
                       </NavDropdown.Item>
                     )}
                     <NavDropdown.Item as={Link} to="/profile">

@@ -8,6 +8,7 @@ const ACCOUNTS_STORAGE_KEY = "coursehub-accounts";
 const SESSION_STORAGE_KEY = "coursehub-user";
 const WISHLIST_STORAGE_KEY = "coursehub-wishlist";
 const ENROLLED_STORAGE_KEY = "coursehub-enrolled";
+const ENROLLMENT_RECORDS_STORAGE_KEY = "coursehub-enrollment-records";
 const CATALOG_STORAGE_KEY = "coursehub-catalog";
 
 export function loadFromStorage(key, fallback) {
@@ -23,6 +24,10 @@ const account = users.find((user) => user.email === savedEmail);
 const initialCourses = loadFromStorage(CATALOG_STORAGE_KEY, courses);
 const savedWishlist = loadFromStorage(WISHLIST_STORAGE_KEY, []);
 const savedEnrollments = loadFromStorage(ENROLLED_STORAGE_KEY, []);
+const enrollmentRecordsByUser = loadFromStorage(
+  ENROLLMENT_RECORDS_STORAGE_KEY,
+  {},
+);
 let wishlistByUser = savedWishlist;
 if (Array.isArray(savedWishlist)) {
   wishlistByUser = { guest: savedWishlist };
@@ -53,7 +58,13 @@ if (account) {
 const store = configureStore({
   reducer: { user: userReducer, theme: themeReducer, courses: coursesReducer },
   preloadedState: {
-    user: { users, currentUser, wishlistByUser, enrolledByUser },
+    user: {
+      users,
+      currentUser,
+      wishlistByUser,
+      enrolledByUser,
+      enrollmentRecordsByUser,
+    },
     courses: initialCourses,
   },
 });
@@ -65,6 +76,10 @@ store.subscribe(() => {
   localStorage.setItem(ACCOUNTS_STORAGE_KEY, JSON.stringify(users));
   localStorage.setItem(WISHLIST_STORAGE_KEY, JSON.stringify(state.user.wishlistByUser));
   localStorage.setItem(ENROLLED_STORAGE_KEY, JSON.stringify(state.user.enrolledByUser));
+  localStorage.setItem(
+    ENROLLMENT_RECORDS_STORAGE_KEY,
+    JSON.stringify(state.user.enrollmentRecordsByUser),
+  );
   if (currentUser) {
     localStorage.setItem(SESSION_STORAGE_KEY, currentUser.email);
   } else {

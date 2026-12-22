@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { Alert } from 'react-bootstrap';
 import Navbar from './components/Navbar';
 import Home from './pages/Home';
@@ -9,8 +9,18 @@ import Cart from './pages/Cart';
 import './App.css';
 import Auth from './pages/Auth';
 import Profile from './pages/Profile';
-import { courseWishlistToggled, coursesEnrolled as enrollCourses } from './redux/userSlice.js';
-import Admin from './pages/Admin';
+import EnrollmentCheckout from './pages/EnrollmentCheckout.jsx';
+import EnrollmentSuccess from './pages/EnrollmentSuccess.jsx';
+import {
+  courseWishlistToggled,
+  coursesEnrolled as enrollCourses,
+  enrollmentRecorded,
+} from './redux/userSlice.js';
+import InstructorLayout from "./Layouts/InstructorLayout.jsx";
+import InstructorDashboard from "./Admin/InstructorDashboard.jsx";
+import StudentManagement from "./Admin/StudentManagement.jsx";
+import CourseManagement from "./Admin/CourseManagement.jsx";
+import CourseEditor from "./Admin/CourseEditor.jsx";
 import Protect from './utils/Protect';
 import Unauthorized from './pages/Unauthorized';
 import { loadFromStorage } from './redux/store.js';
@@ -63,8 +73,14 @@ function AppContent() {
     setCart(cart.filter((course) => course.id !== courseId));
   };
 
-  const enroll = () => {
-    dispatch(enrollCourses(cart));
+  const enroll = (enrollment) => {
+    const currentEnrolledCourses = enrollment.courses
+      .map((course) =>
+        courses.find((catalogCourse) => catalogCourse.id === course.id),
+      )
+      .filter(Boolean);
+    dispatch(enrollCourses(currentEnrolledCourses));
+    dispatch(enrollmentRecorded(enrollment));
     setNotice(`Enrollment completed for ${cart.length} course(s).`);
     setCart([]);
   };
@@ -104,9 +120,25 @@ function AppContent() {
         <Route
           path="/cart"
           element={
-            <Cart cart={cart} onRemove={removeFromCart} onEnroll={enroll} />
+            <Cart cart={cart} onRemove={removeFromCart} />
           }
         />
+        <Route element={<Protect allowedRoles={["user", "seller", "admin"]} />}>
+          <Route
+            path="/enrollment/checkout"
+            element={
+              <EnrollmentCheckout
+                cart={cart}
+                courses={courses}
+                onCompleteEnrollment={enroll}
+              />
+            }
+          />
+          <Route
+            path="/enrollment-success/:enrollmentId"
+            element={<EnrollmentSuccess />}
+          />
+        </Route>
         <Route
           path="/profile"
           element={
@@ -114,8 +146,56 @@ function AppContent() {
           }
         />
         <Route path="/unauthorized" element={<Unauthorized />} />
-        <Route element={<Protect />}>
-          <Route path="/admin" element={<Admin courses={courses} />} />
+        <Route element={<Protect allowedRoles={["admin", "seller"]} />}>
+          <Route element={<InstructorLayout cartCount={cart.length} wishlistCount={wishlist.length} enrolledCount={enrolledCourses.length} />}>
+            <Route
+              path="/instructor/dashboard"
+              element={
+                <InstructorDashboard
+                  courses={courses}
+                  courseLabel="courses"
+                />
+              }
+            />
+            <Route
+              path="/courses/manage"
+              element={<CourseManagement courses={courses} />}
+            />
+            <Route
+              path="/courses/add"
+              element={<CourseManagement courses={courses} />}
+            />
+            <Route
+              path="/courses/:id/edit"
+              element={<CourseEditor courses={courses} />}
+            />
+            <Route element={<Protect allowedRoles={["admin"]} />}>
+              <Route
+                path="/admin/students"
+                element={<StudentManagement />}
+              />
+            </Route>
+            <Route
+              path="/dashboard"
+              element={<Navigate to="/instructor/dashboard" replace />}
+            />
+            <Route
+              path="/product/list"
+              element={<Navigate to="/courses/manage" replace />}
+            />
+            <Route
+              path="/product/add"
+              element={<Navigate to="/courses/add" replace />}
+            />
+            <Route
+              path="/admin/users"
+              element={<Navigate to="/admin/students" replace />}
+            />
+            <Route
+              path="/admin"
+              element={<Navigate to="/instructor/dashboard" replace />}
+            />
+          </Route>
         </Route>
         <Route path="/login" element={<Auth />} />
         <Route path="/register" element={<Auth />} />
