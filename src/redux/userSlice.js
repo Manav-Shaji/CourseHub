@@ -1,6 +1,7 @@
 import { createSlice } from "@reduxjs/toolkit";
 
 export const DEMO_ADMIN_EMAIL = "admin@coursehub.demo";
+export const USER_ROLES = ["admin", "seller", "user"];
 
 function getUserKey(state) {
   return state.currentUser?.email || "guest";
@@ -13,6 +14,7 @@ const userSlice = createSlice({
     currentUser: null,
     wishlistByUser: {},
     enrolledByUser: {},
+    enrollmentRecordsByUser: {},
   },
   reducers: {
     userRegister(state, action) {
@@ -26,6 +28,20 @@ const userSlice = createSlice({
     },
     userLogout(state) {
       state.currentUser = null;
+    },
+    changeUserRole(state, action) {
+      const { email, role } = action.payload;
+      if (!USER_ROLES.includes(role) || email === DEMO_ADMIN_EMAIL) {
+        return;
+      }
+      const account = state.users.find((item) => item.email === email);
+      if (!account) {
+        return;
+      }
+      account.role = role;
+      if (state.currentUser?.email === email) {
+        state.currentUser.role = role;
+      }
     },
     courseWishlistToggled(state, action) {
       const key = getUserKey(state);
@@ -46,6 +62,11 @@ const userSlice = createSlice({
       }
       state.enrolledByUser[key] = nextEnrollments;
     },
+    enrollmentRecorded(state, action) {
+      const key = getUserKey(state);
+      const records = state.enrollmentRecordsByUser[key] || [];
+      state.enrollmentRecordsByUser[key] = [...records, action.payload];
+    },
   },
 });
 
@@ -53,7 +74,9 @@ export const {
   userRegister,
   userLogin,
   userLogout,
+  changeUserRole,
   courseWishlistToggled,
   coursesEnrolled,
+  enrollmentRecorded,
 } = userSlice.actions;
 export default userSlice.reducer;

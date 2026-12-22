@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import CartItem from '../components/CartItem';
 import CartSummary from '../components/CartSummary';
 
-function Cart({ cart, onRemove, onEnroll }) {
+function Cart({ cart, onRemove }) {
   const navigate = useNavigate();
 
   return (
@@ -14,7 +14,7 @@ function Cart({ cart, onRemove, onEnroll }) {
       ) : (
         <Row className="g-4">
           <Col lg={8}>{cart.map((course) => <CartItem key={course.id} course={course} onRemove={onRemove} />)}</Col>
-          <Col lg={4}><CartSummary cart={cart} onEnroll={onEnroll} /><Button variant="link" className="px-0 mt-2" onClick={() => navigate('/')}>Continue exploring</Button></Col>
+          <Col lg={4}><CartSummary cart={cart} onCheckout={() => navigate('/enrollment/checkout')} /><Button variant="link" className="px-0 mt-2" onClick={() => navigate('/')}>Continue exploring</Button></Col>
         </Row>
       )}
     </Container>

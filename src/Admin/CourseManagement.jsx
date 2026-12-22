@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { useDispatch } from "react-redux";
+import { useMemo, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 import {
   courseAdded,
@@ -19,9 +19,25 @@ const courseFields = [
   ["image", "Image URL", "url"],
 ];
 
-function Admin({ courses }) {
+function CourseManagement({ courses, editingId }) {
   const dispatch = useDispatch();
-  const [editingCourse, setEditingCourse] = useState(null);
+  const currentUser = useSelector((state) => state.user.currentUser);
+  const visibleCourses = useMemo(
+    () =>
+      currentUser?.role === "admin"
+        ? courses
+        : courses.filter(
+            (course) => course.sellerEmail === currentUser?.email,
+          ),
+    [courses, currentUser?.email, currentUser?.role],
+  );
+  const [editingCourse, setEditingCourse] = useState(() =>
+    editingId
+      ? visibleCourses.find(
+          (course) => String(course.id) === String(editingId),
+        ) || null
+      : null,
+  );
   const [message, setMessage] = useState("");
 
   const handleSubmit = (event) => {
@@ -49,7 +65,7 @@ function Admin({ courses }) {
       dispatch(courseUpdated({ ...editingCourse, ...course }));
       setMessage("Course updated.");
     } else {
-      dispatch(courseAdded(course));
+      dispatch(courseAdded({ ...course, sellerEmail: currentUser?.email }));
       setMessage("Course added to the catalog.");
     }
     setEditingCourse(null);
@@ -139,9 +155,9 @@ function Admin({ courses }) {
         )}
       </section>
       <section>
-        <h2 className="h4 mb-3">Catalog ({courses.length})</h2>
+        <h2 className="h4 mb-3">Catalog ({visibleCourses.length})</h2>
         <div className="d-grid gap-2">
-          {courses.map((course) => (
+          {visibleCourses.map((course) => (
             <article
               className="border rounded-3 bg-white p-3 d-flex flex-wrap justify-content-between align-items-center gap-2"
               key={course.id}>
@@ -164,11 +180,11 @@ function Admin({ courses }) {
               </span>
             </article>
           ))}
-          {courses.length === 0 && <p>No courses are currently listed.</p>}
+          {visibleCourses.length === 0 && <p>No courses are currently listed.</p>}
         </div>
       </section>
     </main>
   );
 }
 
-export default Admin;
+export default CourseManagement;
