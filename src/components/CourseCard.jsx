@@ -1,4 +1,5 @@
 import { Badge, Button, Card } from 'react-bootstrap';
+import { Heart, Star } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 function CourseCard({ course, isWishlisted, onToggleWishlist, onAddToCart, isInCart }) {
@@ -35,7 +36,7 @@ function CourseCard({ course, isWishlisted, onToggleWishlist, onAddToCart, isInC
         <Card.Title as="h3" className="course-title">{course.title}</Card.Title>
         <Card.Text className="text-muted small mb-2">By {course.instructor}</Card.Text>
         <div className="course-rating mb-2">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.8 5.7 6.3.9-4.6 4.5 1.1 6.3-5.6-3-5.6 3 1.1-6.3-4.6-4.5 6.3-.9L12 2.8Z" /></svg>
+          <Star aria-hidden="true" />
           <strong>{course.rating.toFixed(1)}</strong>
           <span>{course.enrolledStudents.toLocaleString("en-IN")} enrolled</span>
         </div>
@@ -54,9 +55,10 @@ function CourseCard({ course, isWishlisted, onToggleWishlist, onAddToCart, isInC
               aria-label={`${isWishlisted ? 'Remove' : 'Add'} ${course.title} ${isWishlisted ? 'from' : 'to'} wishlist`}
               aria-pressed={isWishlisted}
             >
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z" />
-              </svg>
+              <Heart
+                fill={isWishlisted ? 'currentColor' : 'none'}
+                aria-hidden="true"
+              />
             </Button>
           </div>
           <Button className="w-100 mt-2" variant="outline-primary" disabled={!course.isAvailable || isInCart} onClick={() => onAddToCart(course)}>

@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { Container, Nav, Navbar as BootstrapNavbar, Badge, NavDropdown } from 'react-bootstrap';
+import { BookOpen } from 'lucide-react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, useLocation } from 'react-router-dom';
 import { toggleTheme } from '../redux/themeSlice.js';
@@ -39,9 +40,7 @@ function Navbar({ cartCount, wishlistCount, enrolledCount }) {
       className="site-navbar">
       <Container>
         <BootstrapNavbar.Brand as={Link} to="/" className="site-brand">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5v-16ZM4 5.5v16M8 7h8m-8 4h8" />
-          </svg>
+          <BookOpen aria-hidden="true" />
           <span>
             Course<span className="site-brand__accent">Hub</span>
           </span>

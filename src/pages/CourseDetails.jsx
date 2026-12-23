@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router-dom';
 import { Badge, Button, Container } from 'react-bootstrap';
+import { Star } from 'lucide-react';
 
 function CourseDetails({ courses, onAddToCart, cart }) {
   const { id } = useParams();
@@ -58,7 +59,7 @@ function CourseDetails({ courses, onAddToCart, cart }) {
           <h1 id="course-title">{course.title}</h1>
           <p className="course-product__instructor">Taught by <strong>{course.instructor}</strong></p>
           <p className="course-detail-rating">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.8 5.7 6.3.9-4.6 4.5 1.1 6.3-5.6-3-5.6 3 1.1-6.3-4.6-4.5 6.3-.9L12 2.8Z" /></svg>
+            <Star aria-hidden="true" />
             <strong>{course.rating.toFixed(1)}</strong>
             <span>average rating</span><span aria-hidden="true">·</span>
             <span>{course.enrolledStudents.toLocaleString("en-IN")} students</span>
