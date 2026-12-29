@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 640 400" role="img" aria-label="Web Development Bootcamp">
+ <rect width="640" height="400" fill="#243b39"/>
+ <path d="M0 306H640M0 334H640M0 362H640M0 390H640" stroke="#86e5b4" opacity=".07" />
+ <circle cx="470" cy="188" r="158" fill="#86e5b4" opacity=".06"/>
+ <circle cx="470" cy="188" r="137" fill="none" stroke="#86e5b4" stroke-opacity=".19" stroke-width="1"/>
+ <path d="M43 58h38" stroke="#86e5b4" stroke-width="4" stroke-linecap="round"/>
+ <text x="43" y="87" fill="#86e5b4" font-family="system-ui,Arial,sans-serif" font-size="14" font-weight="800" text-anchor="start">COURSEHUB</text>
+ <g color="#86e5b4"><rect x="333" y="92" width="206" height="158" rx="12" fill="#ffffff10" stroke="currentColor" stroke-width="3"/><path d="M333 124L539 124" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="348" cy="108" r="4" fill="currentColor"/><circle cx="362" cy="108" r="4" fill="currentColor"/><circle cx="376" cy="108" r="4" fill="currentColor"/><rect x="349" y="137" width="60" height="92" rx="7" fill="#ffffff16" stroke="currentColor" stroke-width="2"/><rect x="419" y="137" width="104" height="36" rx="7" fill="#86e5b4" stroke="none" stroke-width="3"/><rect x="419" y="183" width="104" height="46" rx="7" fill="#ffffff12" stroke="currentColor" stroke-width="2"/><path d="M354 273L519 273" stroke="currentColor" stroke-width="6" stroke-linecap="round" fill="none"/></g>
+ <text x="43" y="166" fill="#ffffff" font-family="system-ui,Arial,sans-serif" font-size="33" font-weight="800" text-anchor="start">WEB BOOTCAMP</text>
+ <text x="43" y="198" fill="#e2f0f1" font-family="system-ui,Arial,sans-serif" font-size="15" font-weight="500" text-anchor="start">Full development journey</text>
+ <path d="M43 225h200" stroke="#86e5b4" opacity=".55" stroke-width="2"/>
+ <text x="43" y="354" fill="#86e5b4" font-family="system-ui,Arial,sans-serif" font-size="13" font-weight="650" text-anchor="start">COURSE 19</text>
+ </svg>

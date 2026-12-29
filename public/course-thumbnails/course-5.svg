@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 640 400" role="img" aria-label="Python Programming Basics">
+ <rect width="640" height="400" fill="#1c3455"/>
+ <path d="M0 306H640M0 334H640M0 362H640M0 390H640" stroke="#ffd55c" opacity=".07" />
+ <circle cx="470" cy="188" r="158" fill="#ffd55c" opacity=".06"/>
+ <circle cx="470" cy="188" r="137" fill="none" stroke="#ffd55c" stroke-opacity=".19" stroke-width="1"/>
+ <path d="M43 58h38" stroke="#ffd55c" stroke-width="4" stroke-linecap="round"/>
+ <text x="43" y="87" fill="#ffd55c" font-family="system-ui,Arial,sans-serif" font-size="14" font-weight="800" text-anchor="start">COURSEHUB</text>
+ <g color="#ffd55c"><path d="M381 104h67c26 0 38 16 38 38v42h-99c-23 0-40 19-40 39V144c0-23 12-40 34-40Z" fill="#5c9ee7"/><path d="M478 276h-67c-26 0-38-16-38-38v-42h99c23 0 40-19 40-39v79c0 23-12 40-34 40Z" fill="#ffd55c"/><circle cx="394" cy="127" r="6" fill="#e7f7ff"/><circle cx="464" cy="251" r="6" fill="#4b3c17"/></g>
+ <text x="43" y="166" fill="#ffffff" font-family="system-ui,Arial,sans-serif" font-size="33" font-weight="800" text-anchor="start">PYTHON</text>
+ <text x="43" y="198" fill="#e2f0f1" font-family="system-ui,Arial,sans-serif" font-size="15" font-weight="500" text-anchor="start">Programming basics</text>
+ <path d="M43 225h200" stroke="#ffd55c" opacity=".55" stroke-width="2"/>
+ <text x="43" y="354" fill="#ffd55c" font-family="system-ui,Arial,sans-serif" font-size="13" font-weight="650" text-anchor="start">COURSE 05</text>
+ </svg>

@@ -21,36 +21,54 @@ export function loadFromStorage(key, fallback) {
 const users = loadFromStorage(ACCOUNTS_STORAGE_KEY, []);
 const savedEmail = localStorage.getItem(SESSION_STORAGE_KEY);
 const account = users.find((user) => user.email === savedEmail);
-const initialCourses = loadFromStorage(CATALOG_STORAGE_KEY, courses);
-const savedWishlist = loadFromStorage(WISHLIST_STORAGE_KEY, []);
-const savedEnrollments = loadFromStorage(ENROLLED_STORAGE_KEY, []);
-const enrollmentRecordsByUser = loadFromStorage(
-  ENROLLMENT_RECORDS_STORAGE_KEY,
-  {},
-);
-let wishlistByUser = savedWishlist;
-if (Array.isArray(savedWishlist)) {
-  wishlistByUser = { guest: savedWishlist };
-}
-let enrolledByUser = savedEnrollments;
-if (Array.isArray(savedEnrollments)) {
-  enrolledByUser = { guest: savedEnrollments };
-}
-for (const userKey in enrolledByUser) {
-  const enrollments = enrolledByUser[userKey];
-  const updatedEnrollments = [];
-  for (const enrollment of enrollments) {
-    const enrollmentId = enrollment?.id ?? enrollment;
-    let matchingCourse = null;
-    for (const course of initialCourses) {
-      if (course.id === enrollmentId) {
-        matchingCourse = course;
-      }
+const legacyCourseImages = [
+  "https://images.unsplash.com/photo-1498050108023-c5249f4df085",
+  "https://images.unsplash.com/photo-1516321318423-f06f85e504b3",
+  "https://images.unsplash.com/photo-1526379095098-d400fd0bf935",
+  "https://images.unsplash.com/photo-1555949963-aa79dcee981c",
+];
+
+// Only replace old starter images. Custom course images must remain unchanged.
+function updateStarterImages(savedCourses) {
+  return savedCourses.map((course) => {
+    const starter = courses.find((item) => item.id === course.id && item.title === course.title);
+    if (starter && legacyCourseImages.includes(course.image)) {
+      return { ...course, image: starter.image };
     }
-    updatedEnrollments.push(matchingCourse || enrollment);
-  }
-  enrolledByUser[userKey] = updatedEnrollments;
+    return course;
+  });
 }
+
+// Older versions stored lists directly; the current version groups them by user.
+function convertGuestList(savedList) {
+  if (Array.isArray(savedList)) {
+    return { guest: savedList };
+  }
+  return savedList;
+}
+
+function refreshEnrolledCourses(enrolledByUser, catalog) {
+  for (const userKey in enrolledByUser) {
+    const updatedEnrollments = [];
+    for (const savedCourse of enrolledByUser[userKey]) {
+      const courseId = savedCourse?.id ?? savedCourse;
+      // Keep the last matching course, like the original catalog lookup.
+      let matchingCourse = null;
+      for (const course of catalog) {
+        if (course.id === courseId) matchingCourse = course;
+      }
+      updatedEnrollments.push(matchingCourse || savedCourse);
+    }
+    enrolledByUser[userKey] = updatedEnrollments;
+  }
+  return enrolledByUser;
+}
+
+const initialCourses = updateStarterImages(loadFromStorage(CATALOG_STORAGE_KEY, courses));
+const wishlistByUser = convertGuestList(loadFromStorage(WISHLIST_STORAGE_KEY, []));
+const savedEnrollments = convertGuestList(loadFromStorage(ENROLLED_STORAGE_KEY, []));
+const enrolledByUser = refreshEnrolledCourses(savedEnrollments, initialCourses);
+const enrollmentRecordsByUser = loadFromStorage(ENROLLMENT_RECORDS_STORAGE_KEY, {});
 let currentUser = null;
 if (account) {
   currentUser = { name: account.name, email: account.email, role: account.role || "user" };
@@ -70,7 +88,8 @@ const store = configureStore({
 });
 let currentTheme = store.getState().theme.mode;
 document.documentElement.dataset.theme = currentTheme;
-store.subscribe(() => {
+// Redux calls this function after a state change.
+function saveStoreState() {
   const state = store.getState();
   const { users, currentUser } = state.user;
   localStorage.setItem(ACCOUNTS_STORAGE_KEY, JSON.stringify(users));
@@ -92,6 +111,8 @@ store.subscribe(() => {
     currentTheme = state.theme.mode;
     document.documentElement.dataset.theme = currentTheme;
   }
-});
+}
+
+store.subscribe(saveStoreState);
 
 export default store;

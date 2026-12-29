@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 640 400" role="img" aria-label="Data Structures in JavaScript">
+ <rect width="640" height="400" fill="#36305b"/>
+ <path d="M0 306H640M0 334H640M0 362H640M0 390H640" stroke="#cac0ff" opacity=".07" />
+ <circle cx="470" cy="188" r="158" fill="#cac0ff" opacity=".06"/>
+ <circle cx="470" cy="188" r="137" fill="none" stroke="#cac0ff" stroke-opacity=".19" stroke-width="1"/>
+ <path d="M43 58h38" stroke="#cac0ff" stroke-width="4" stroke-linecap="round"/>
+ <text x="43" y="87" fill="#cac0ff" font-family="system-ui,Arial,sans-serif" font-size="14" font-weight="800" text-anchor="start">COURSEHUB</text>
+ <g color="#cac0ff"><path d="M420 105L475 168" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M420 105L368 168" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M368 168L344 234" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M368 168L393 234" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M475 168L455 234" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M475 168L501 234" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="420" cy="105" r="11" fill="currentColor"/><circle cx="368" cy="168" r="11" fill="currentColor"/><circle cx="475" cy="168" r="11" fill="currentColor"/><circle cx="344" cy="234" r="11" fill="currentColor"/><circle cx="393" cy="234" r="11" fill="currentColor"/><circle cx="455" cy="234" r="11" fill="currentColor"/><circle cx="501" cy="234" r="11" fill="currentColor"/></g>
+ <text x="43" y="166" fill="#ffffff" font-family="system-ui,Arial,sans-serif" font-size="26" font-weight="800" text-anchor="start">DATA STRUCTURES</text>
+ <text x="43" y="198" fill="#e2f0f1" font-family="system-ui,Arial,sans-serif" font-size="15" font-weight="500" text-anchor="start">JavaScript patterns</text>
+ <path d="M43 225h200" stroke="#cac0ff" opacity=".55" stroke-width="2"/>
+ <text x="43" y="354" fill="#cac0ff" font-family="system-ui,Arial,sans-serif" font-size="13" font-weight="650" text-anchor="start">COURSE 14</text>
+ </svg>

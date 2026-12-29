@@ -19,8 +19,8 @@ function EnrollmentSuccess() {
           <section className="enrollment-empty">
             <h1>Enrollment not found</h1>
             <p>We could not find this enrollment for your account.</p>
-            <Button as={Link} to="/profile" variant="primary">
-              Go to my learning
+            <Button as={Link} to="/student/enrollments" variant="primary">
+              Go to my enrollments
             </Button>
           </section>
         </Container>
@@ -46,9 +46,9 @@ function EnrollmentSuccess() {
             <p className="text-muted">
               {enrollment.paymentMethod}. No real payment was processed.
             </p>
-            <div className="d-flex flex-wrap gap-2">
-              <Button as={Link} to="/profile" variant="primary">
-                View my learning
+            <div className="d-flex flex-wrap justify-content-center gap-2">
+              <Button as={Link} to="/student/enrollments" variant="primary">
+                View my enrollments
               </Button>
               <Button as={Link} to="/" variant="outline-primary">
                 Explore more courses

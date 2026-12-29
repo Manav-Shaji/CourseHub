@@ -1,5 +1,5 @@
 import { Badge, Button, Card } from 'react-bootstrap';
-import { Heart, Star } from 'lucide-react';
+import { ArrowRight, Clock, Globe, Heart, ShoppingCart, Star } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 function CourseCard({ course, isWishlisted, onToggleWishlist, onAddToCart, isInCart }) {
@@ -19,7 +19,7 @@ function CourseCard({ course, isWishlisted, onToggleWishlist, onAddToCart, isInC
 
   return (
     <Card className="course-card h-100 border-0 shadow-sm">
-      <div className="course-image-wrap">
+      <Link to={`/course/${course.id}`} aria-label={`Open ${course.title}`} className="course-image-wrap">
         <Card.Img variant="top" src={course.image} alt="" loading="lazy" decoding="async" className="course-image" />
         <div className="course-labels">
           {course.isBestseller && <Badge bg="warning" text="dark">Bestseller</Badge>}
@@ -27,7 +27,7 @@ function CourseCard({ course, isWishlisted, onToggleWishlist, onAddToCart, isInC
           {course.price === 0 && <Badge bg="info" text="dark">Free</Badge>}
           {!course.isAvailable && <Badge bg="danger">Unavailable</Badge>}
         </div>
-      </div>
+      </Link>
       <Card.Body className="d-flex flex-column">
         <div className="d-flex justify-content-between gap-2 mb-2">
           <Badge bg="light" text="dark">{course.category}</Badge>
@@ -40,14 +40,14 @@ function CourseCard({ course, isWishlisted, onToggleWishlist, onAddToCart, isInC
           <strong>{course.rating.toFixed(1)}</strong>
           <span>{course.enrolledStudents.toLocaleString("en-IN")} enrolled</span>
         </div>
-        <div className="course-meta mb-3">{course.durationHours} hours <span aria-hidden="true">·</span> {course.language}</div>
+        <div className="course-meta mb-3"><span><Clock size={15} aria-hidden="true" /> {course.durationHours} hours</span><span><Globe size={15} aria-hidden="true" /> {course.language}</span></div>
         <div className="mt-auto">
           <div className="course-price d-flex align-items-center gap-2 mb-3">
             <strong className="fs-5">{priceLabel}</strong>
             {discount > 0 && <><del className="text-muted small">{originalPriceLabel}</del><Badge bg="success">{discount}% off</Badge></>}
           </div>
           <div className="d-flex gap-2">
-            <Button as={Link} to={`/course/${course.id}`} variant="dark" className="flex-grow-1" aria-label={`View ${course.title} details`}>View course</Button>
+            <Button as={Link} to={`/course/${course.id}`} variant="dark" className="flex-grow-1" aria-label={`View ${course.title} details`}>View course <ArrowRight size={14} aria-hidden="true" /></Button>
             <Button
               variant={isWishlisted ? 'danger' : 'outline-danger'}
               className="wishlist-button"
@@ -62,7 +62,7 @@ function CourseCard({ course, isWishlisted, onToggleWishlist, onAddToCart, isInC
             </Button>
           </div>
           <Button className="w-100 mt-2" variant="outline-primary" disabled={!course.isAvailable || isInCart} onClick={() => onAddToCart(course)}>
-            {cartButtonLabel}
+            <ShoppingCart size={16} aria-hidden="true" /> {cartButtonLabel}
           </Button>
         </div>
       </Card.Body>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 640 400" role="img" aria-label="SQL Database Fundamentals">
+ <rect width="640" height="400" fill="#243d52"/>
+ <path d="M0 306H640M0 334H640M0 362H640M0 390H640" stroke="#a6d2ff" opacity=".07" />
+ <circle cx="470" cy="188" r="158" fill="#a6d2ff" opacity=".06"/>
+ <circle cx="470" cy="188" r="137" fill="none" stroke="#a6d2ff" stroke-opacity=".19" stroke-width="1"/>
+ <path d="M43 58h38" stroke="#a6d2ff" stroke-width="4" stroke-linecap="round"/>
+ <text x="43" y="87" fill="#a6d2ff" font-family="system-ui,Arial,sans-serif" font-size="14" font-weight="800" text-anchor="start">COURSEHUB</text>
+ <g color="#a6d2ff"><ellipse cx="438.0" cy="118" rx="88.0" ry="19" fill="#ffffff16" stroke="currentColor" stroke-width="3"/><path d="M350 118v133a88.0 19 0 0 0 176 0V118M350 184.5a88.0 19 0 0 0 176 0" fill="none" stroke="currentColor" stroke-width="3"/><text x="439" y="188" fill="currentColor" font-family="system-ui,Arial,sans-serif" font-size="40" font-weight="700" text-anchor="middle">SQL</text><path d="M383 274L493 274" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/></g>
+ <text x="43" y="166" fill="#ffffff" font-family="system-ui,Arial,sans-serif" font-size="33" font-weight="800" text-anchor="start">SQL</text>
+ <text x="43" y="198" fill="#e2f0f1" font-family="system-ui,Arial,sans-serif" font-size="15" font-weight="500" text-anchor="start">Relational databases</text>
+ <path d="M43 225h200" stroke="#a6d2ff" opacity=".55" stroke-width="2"/>
+ <text x="43" y="354" fill="#a6d2ff" font-family="system-ui,Arial,sans-serif" font-size="13" font-weight="650" text-anchor="start">COURSE 17</text>
+ </svg>

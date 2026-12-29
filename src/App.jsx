@@ -1,14 +1,17 @@
 import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
-import { Alert } from 'react-bootstrap';
+import { BrowserRouter, Navigate, Outlet, Route, Routes } from 'react-router-dom';
+import { Container, Toast, ToastContainer } from 'react-bootstrap';
 import Navbar from './components/Navbar';
 import Home from './pages/Home';
+import Wishlist from './components/Wishlist';
+import MyLearning from './pages/MyLearning.jsx';
 import CourseDetails from './pages/CourseDetails';
 import Cart from './pages/Cart';
 import './App.css';
 import Auth from './pages/Auth';
 import Profile from './pages/Profile';
+import StudentDashboard from './pages/StudentDashboard.jsx';
 import EnrollmentCheckout from './pages/EnrollmentCheckout.jsx';
 import EnrollmentSuccess from './pages/EnrollmentSuccess.jsx';
 import {
@@ -27,6 +30,42 @@ import { loadFromStorage } from './redux/store.js';
 
 const CART_STORAGE_KEY = 'coursehub-cart';
 
+// Public routes share the navbar, toast and footer.
+function PublicLayout({ cartCount, wishlistCount, enrolledCount, notice, onCloseNotice }) {
+  return (
+    <>
+      <Navbar cartCount={cartCount} wishlistCount={wishlistCount} enrolledCount={enrolledCount} />
+      {notice && (
+        <ToastContainer position="bottom-center" className="course-notice-container p-3">
+          <Toast key={notice} show autohide delay={4500} onClose={onCloseNotice} className="course-notice-toast">
+            <Toast.Header><strong className="me-auto">CourseHub</strong></Toast.Header>
+            <Toast.Body>{notice}</Toast.Body>
+          </Toast>
+        </ToastContainer>
+      )}
+      <Outlet />
+      <footer className="site-footer text-center py-4 mt-5">
+        <p className="mb-0">© 2026 CourseHub. Learn at your own pace.</p>
+      </footer>
+    </>
+  );
+}
+
+function findCatalogCourses(courseIds, courses) {
+  const result = [];
+  for (const courseId of courseIds) {
+    const matchingCourse = courses.find((course) => course.id === courseId);
+    if (matchingCourse) result.push(matchingCourse);
+  }
+  return result;
+}
+
+function cartMessage(course, updatedCart) {
+  const total = updatedCart.reduce((sum, item) => sum + item.price, 0);
+  const courseLabel = updatedCart.length === 1 ? 'course' : 'courses';
+  return `${course.title} added to your cart. Price: ₹${course.price.toLocaleString("en-IN")} · ${updatedCart.length} ${courseLabel} · Total: ₹${total.toLocaleString("en-IN")}`;
+}
+
 function AppContent() {
   const dispatch = useDispatch();
   const user = useSelector((state) => state.user.currentUser);
@@ -35,9 +74,7 @@ function AppContent() {
   const wishlist = useSelector((state) => state.user.wishlistByUser[userKey] || []);
   const enrolledCourses = useSelector((state) => state.user.enrolledByUser[userKey] || []);
   const [cart, setCart] = useState(() =>
-    loadFromStorage(CART_STORAGE_KEY, [])
-      .map((courseId) => courses.find((course) => course.id === courseId))
-      .filter(Boolean),
+    findCatalogCourses(loadFromStorage(CART_STORAGE_KEY, []), courses),
   );
   const [notice, setNotice] = useState('');
 
@@ -65,8 +102,9 @@ function AppContent() {
       setNotice('This course is already in your cart.');
       return;
     }
-    setCart([...cart, course]);
-    setNotice(`${course.title} added to your cart.`);
+    const updatedCart = [...cart, course];
+    setCart(updatedCart);
+    setNotice(cartMessage(course, updatedCart));
   };
 
   const removeFromCart = (courseId) => {
@@ -74,11 +112,8 @@ function AppContent() {
   };
 
   const enroll = (enrollment) => {
-    const currentEnrolledCourses = enrollment.courses
-      .map((course) =>
-        courses.find((catalogCourse) => catalogCourse.id === course.id),
-      )
-      .filter(Boolean);
+    const courseIds = enrollment.courses.map((course) => course.id);
+    const currentEnrolledCourses = findCatalogCourses(courseIds, courses);
     dispatch(enrollCourses(currentEnrolledCourses));
     dispatch(enrollmentRecorded(enrollment));
     setNotice(`Enrollment completed for ${cart.length} course(s).`);
@@ -86,74 +121,92 @@ function AppContent() {
   };
 
   return (
-    <>
-      <Navbar
-        cartCount={cart.length}
-        wishlistCount={wishlist.length}
-        enrolledCount={enrolledCourses.length}
-      />
-      {notice && (
-        <div className="container pt-3">
-          <Alert variant="info" dismissible onClose={() => setNotice("")}>
-            {notice}
-          </Alert>
-        </div>
-      )}
       <Routes>
-        <Route
-          path="/"
-          element={
-            <Home
-              courses={courses}
-              wishlist={wishlist}
-              cart={cart}
-              enrolledCourses={enrolledCourses}
-              onToggleWishlist={toggleWishlist}
-              onAddToCart={addToCart}
-            />
-          }
-        />
-        <Route
-          path="/course/:id"
-          element={<CourseDetails courses={courses} cart={cart} onAddToCart={addToCart} />}
-        />
-        <Route
-          path="/cart"
-          element={
-            <Cart cart={cart} onRemove={removeFromCart} />
-          }
-        />
-        <Route element={<Protect allowedRoles={["user", "seller", "admin"]} />}>
+        <Route element={
+          <PublicLayout
+            cartCount={cart.length}
+            wishlistCount={wishlist.length}
+            enrolledCount={enrolledCourses.length}
+            notice={notice}
+            onCloseNotice={() => setNotice('')}
+          />
+        }>
           <Route
-            path="/enrollment/checkout"
+            path="/"
             element={
-              <EnrollmentCheckout
-                cart={cart}
+              <Home
                 courses={courses}
-                onCompleteEnrollment={enroll}
+                wishlist={wishlist}
+                cart={cart}
+                onToggleWishlist={toggleWishlist}
+                onAddToCart={addToCart}
               />
             }
           />
           <Route
-            path="/enrollment-success/:enrollmentId"
-            element={<EnrollmentSuccess />}
+            path="/course/:id"
+            element={<CourseDetails courses={courses} cart={cart} onAddToCart={addToCart} />}
+          />
+          <Route path="/wishlist" element={
+            <Container className="catalog-page premium-course-home course-library-page py-4 py-lg-5">
+              <Wishlist courses={courses} wishlist={wishlist} cart={cart}
+                onToggleWishlist={toggleWishlist} onAddToCart={addToCart} />
+            </Container>
+          } />
+          <Route path="/my-learning" element={<MyLearning enrolledCourses={enrolledCourses} />} />
+          <Route
+            path="/cart"
+            element={
+              <Cart cart={cart} onRemove={removeFromCart} />
+            }
+          />
+          <Route element={<Protect allowedRoles={["user", "seller", "admin"]} />}>
+            <Route
+              path="/enrollment/checkout"
+              element={
+                <EnrollmentCheckout
+                  cart={cart}
+                  courses={courses}
+                  onCompleteEnrollment={enroll}
+                />
+              }
+            />
+            <Route
+              path="/enrollment-success/:enrollmentId"
+              element={<EnrollmentSuccess />}
+            />
+          </Route>
+          <Route
+            path="/profile"
+            element={
+              <Profile enrolledCourses={enrolledCourses} />
+            }
+          />
+          <Route path="/unauthorized" element={<Unauthorized />} />
+          <Route path="/login" element={<Auth />} />
+          <Route path="/register" element={<Auth />} />
+          <Route
+            path="*"
+            element={
+              <main className="container py-5">
+                <h2>Page not found</h2>
+              </main>
+            }
           />
         </Route>
-        <Route
-          path="/profile"
-          element={
-            <Profile enrolledCourses={enrolledCourses} />
-          }
-        />
-        <Route path="/unauthorized" element={<Unauthorized />} />
+        <Route element={<Protect allowedRoles={["user", "seller", "admin"]} />}>
+          <Route element={<InstructorLayout student />}>
+            <Route path="/student/dashboard" element={<StudentDashboard />} />
+            <Route path="/student/enrollments" element={<StudentDashboard history />} />
+          </Route>
+        </Route>
         <Route element={<Protect allowedRoles={["admin", "seller"]} />}>
-          <Route element={<InstructorLayout cartCount={cart.length} wishlistCount={wishlist.length} enrolledCount={enrolledCourses.length} />}>
+          <Route element={<InstructorLayout />}>
             <Route
               path="/instructor/dashboard"
               element={
                 <InstructorDashboard
                   courses={courses}
-                  courseLabel="courses"
                 />
               }
             />
@@ -197,21 +250,7 @@ function AppContent() {
             />
           </Route>
         </Route>
-        <Route path="/login" element={<Auth />} />
-        <Route path="/register" element={<Auth />} />
-        <Route
-          path="*"
-          element={
-            <main className="container py-5">
-              <h2>Page not found</h2>
-            </main>
-          }
-        />
       </Routes>
-      <footer className="site-footer text-center py-4 mt-5">
-        <p className="mb-0">© 2026 CourseHub. Learn at your own pace.</p>
-      </footer>
-    </>
   );
 }
 

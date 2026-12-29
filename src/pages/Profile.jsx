@@ -17,6 +17,10 @@ function Profile({ enrolledCourses }) {
           <p className="section-eyebrow">Your CourseHub account</p>
           <h1 className="mb-1">{user.name}</h1>
           <p className="text-muted">{user.email}</p>
+          <div className="d-flex flex-wrap gap-2">
+            <Button as={Link} to="/student/dashboard" variant="primary">My dashboard</Button>
+            <Button as={Link} to="/student/enrollments" variant="outline-primary">My enrollments</Button>
+          </div>
 
           <div className="d-flex flex-wrap align-items-center justify-content-between gap-3 mt-4">
             <div>
@@ -27,7 +31,7 @@ function Profile({ enrolledCourses }) {
                   : `${enrolledCourses.length} enrolled courses`}
               </p>
             </div>
-            <Button as={Link} to="/#my-learning" variant="outline-primary">
+            <Button as={Link} to="/my-learning" variant="outline-primary">
               Browse courses
             </Button>
           </div>

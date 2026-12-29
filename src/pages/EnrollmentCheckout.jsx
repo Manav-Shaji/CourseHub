@@ -11,6 +11,7 @@ import {
 import { useSelector } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
 import { calculateEnrollmentTotals } from "../utils/enrollment.js";
+import FormField from "../components/FormField.jsx";
 
 const enrollmentSchema = Yup.object({
   fullName: Yup.string().trim().required("Full name is required"),
@@ -19,6 +20,62 @@ const enrollmentSchema = Yup.object({
     .required("Email is required"),
   paymentMethod: Yup.string().required("Select a payment option"),
 });
+
+function EnrollmentSummary({ pricedCart, totals, isSubmitting }) {
+  return (
+    <aside className="enrollment-summary">
+      <h2>Enrollment summary</h2>
+      {pricedCart.map((course) => (
+        <div className="enrollment-course" key={course.id}>
+          <img src={course.image} alt={course.title} />
+          <div>
+            <strong>{course.title}</strong>
+            <span>{course.instructor}</span>
+          </div>
+          <strong>
+            {course.price === 0
+              ? "Free"
+              : `₹${course.price.toLocaleString("en-IN")}`}
+          </strong>
+        </div>
+      ))}
+      <div className="enrollment-totals">
+        <div>
+          <span>Original price</span>
+          <strong>
+            ₹
+            {totals.originalTotal.toLocaleString("en-IN")}
+          </strong>
+        </div>
+        <div>
+          <span>Discount</span>
+          <strong>
+            − ₹{totals.discount.toLocaleString("en-IN")}
+          </strong>
+        </div>
+        <div className="enrollment-total">
+          <span>Total</span>
+          <strong>
+            ₹{totals.subtotal.toLocaleString("en-IN")}
+          </strong>
+        </div>
+      </div>
+      <Button
+        type="submit"
+        className="w-100"
+        disabled={isSubmitting}>
+        Complete enrollment
+      </Button>
+      <Button
+        as={Link}
+        to="/cart"
+        variant="outline-primary"
+        className="w-100 mt-2">
+        Back to course cart
+      </Button>
+    </aside>
+  );
+}
 
 function EnrollmentCheckout({ cart, courses, onCompleteEnrollment }) {
   const user = useSelector((state) => state.user.currentUser);
@@ -31,6 +88,7 @@ function EnrollmentCheckout({ cart, courses, onCompleteEnrollment }) {
     );
     return {
       ...course,
+      sellerEmail: currentCourse?.sellerEmail ?? null,
       price: currentCourse?.price ?? course.price,
       originalPrice:
         currentCourse?.originalPrice ?? course.originalPrice,
@@ -65,6 +123,7 @@ function EnrollmentCheckout({ cart, courses, onCompleteEnrollment }) {
         id: course.id,
         title: course.title,
         instructor: course.instructor,
+        sellerEmail: course.sellerEmail,
         price: course.price,
       })),
       totalCourses: cart.length,
@@ -116,49 +175,16 @@ function EnrollmentCheckout({ cart, courses, onCompleteEnrollment }) {
           }}
           validationSchema={enrollmentSchema}
           onSubmit={handleSubmit}>
-          {({
-            values,
-            errors,
-            touched,
-            handleChange,
-            handleBlur,
-            handleSubmit: submitForm,
-            isSubmitting,
-          }) => (
-            <Form noValidate onSubmit={submitForm}>
+          {(form) => (
+            <Form noValidate onSubmit={form.handleSubmit}>
               <Row className="g-4">
                 <Col lg={7}>
                   <section className="enrollment-form-panel">
                     <h2>Student details</h2>
-                    <Form.Group className="mb-3" controlId="enrollment-name">
-                      <Form.Label>Full name</Form.Label>
-                      <Form.Control
-                        name="fullName"
-                        value={values.fullName}
-                        onChange={handleChange}
-                        onBlur={handleBlur}
-                        isInvalid={
-                          touched.fullName && Boolean(errors.fullName)
-                        }
-                      />
-                      <Form.Control.Feedback type="invalid">
-                        {errors.fullName}
-                      </Form.Control.Feedback>
-                    </Form.Group>
-                    <Form.Group className="mb-3" controlId="enrollment-email">
-                      <Form.Label>Email address</Form.Label>
-                      <Form.Control
-                        name="email"
-                        type="email"
-                        value={values.email}
-                        onChange={handleChange}
-                        onBlur={handleBlur}
-                        isInvalid={touched.email && Boolean(errors.email)}
-                      />
-                      <Form.Control.Feedback type="invalid">
-                        {errors.email}
-                      </Form.Control.Feedback>
-                    </Form.Group>
+                    <FormField form={form} name="fullName" label="Full name"
+                      controlId="enrollment-name" />
+                    <FormField form={form} name="email" label="Email address"
+                      controlId="enrollment-email" type="email" />
                     <fieldset className="enrollment-payment">
                       <legend>Payment option</legend>
                       <Form.Check
@@ -170,9 +196,9 @@ function EnrollmentCheckout({ cart, courses, onCompleteEnrollment }) {
                             ? "Free enrollment"
                             : "Demo payment (not processed)"
                         }
-                        value={values.paymentMethod}
+                        value={form.values.paymentMethod}
                         checked
-                        onChange={handleChange}
+                        onChange={form.handleChange}
                       />
                       <p className="text-muted mb-0">
                         CourseHub is a demonstration. No real payment is
@@ -187,57 +213,11 @@ function EnrollmentCheckout({ cart, courses, onCompleteEnrollment }) {
                   </section>
                 </Col>
                 <Col lg={5}>
-                  <aside className="enrollment-summary">
-                    <h2>Enrollment summary</h2>
-                    {pricedCart.map((course) => (
-                      <div className="enrollment-course" key={course.id}>
-                        <img src={course.image} alt={course.title} />
-                        <div>
-                          <strong>{course.title}</strong>
-                          <span>{course.instructor}</span>
-                        </div>
-                        <strong>
-                          {course.price === 0
-                            ? "Free"
-                            : `₹${course.price.toLocaleString("en-IN")}`}
-                        </strong>
-                      </div>
-                    ))}
-                    <div className="enrollment-totals">
-                      <div>
-                        <span>Original price</span>
-                        <strong>
-                          ₹
-                          {totals.originalTotal.toLocaleString("en-IN")}
-                        </strong>
-                      </div>
-                      <div>
-                        <span>Discount</span>
-                        <strong>
-                          − ₹{totals.discount.toLocaleString("en-IN")}
-                        </strong>
-                      </div>
-                      <div className="enrollment-total">
-                        <span>Total</span>
-                        <strong>
-                          ₹{totals.subtotal.toLocaleString("en-IN")}
-                        </strong>
-                      </div>
-                    </div>
-                    <Button
-                      type="submit"
-                      className="w-100"
-                      disabled={isSubmitting || submissionStarted}>
-                      Complete enrollment
-                    </Button>
-                    <Button
-                      as={Link}
-                      to="/cart"
-                      variant="link"
-                      className="w-100 mt-2">
-                      Back to course cart
-                    </Button>
-                  </aside>
+                  <EnrollmentSummary
+                    pricedCart={pricedCart}
+                    totals={totals}
+                    isSubmitting={form.isSubmitting || submissionStarted}
+                  />
                 </Col>
               </Row>
             </Form>

@@ -7,6 +7,7 @@
   --color-brand-dark: #0b5f59;
   --color-brand-soft: #e4f4f0;
   --color-canvas: #f4f8f7;
+  --color-surface: #fff;
   --color-border: #dce8e5;
 }
 
@@ -29,8 +30,49 @@ img { max-width: 100%; }
   --color-brand-dark: #65cfba;
   --color-brand-soft: #1b3d3c;
   --color-canvas: #101d20;
+  --color-surface: #192a2d;
   --color-border: #34504e;
   --bs-body-bg: var(--color-canvas);
   --bs-body-color: var(--color-ink);
   --bs-border-color: var(--color-border);
+}
+
+/* Shared CourseHub button palette, including Bootstrap interaction states. */
+.btn-primary, .btn-dark {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: #0b6b62;
+  --bs-btn-border-color: #0b6b62;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #09564f;
+  --bs-btn-hover-border-color: #09564f;
+  --bs-btn-focus-shadow-rgb: 15, 118, 110;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #084c46;
+  --bs-btn-active-border-color: #084c46;
+  --bs-btn-disabled-color: #fff;
+  --bs-btn-disabled-bg: #0b6b62;
+  --bs-btn-disabled-border-color: #0b6b62;
+}
+.btn-outline-primary, .btn-outline-dark, .btn-outline-secondary {
+  --bs-btn-color: var(--color-brand-dark);
+  --bs-btn-border-color: var(--color-brand-dark);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #0b6b62;
+  --bs-btn-hover-border-color: #0b6b62;
+  --bs-btn-focus-shadow-rgb: 15, 118, 110;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #09564f;
+  --bs-btn-active-border-color: #09564f;
+  --bs-btn-disabled-color: var(--color-muted);
+  --bs-btn-disabled-border-color: var(--color-border);
+}
+.btn-link {
+  --bs-btn-color: var(--color-brand-dark);
+  --bs-btn-hover-color: var(--color-brand);
+  --bs-btn-active-color: var(--color-brand-dark);
+  --bs-btn-focus-shadow-rgb: 15, 118, 110;
+}
+.form-check-input:checked {
+  background-color: #0b6b62;
+  border-color: #0b6b62;
 }

@@ -45,10 +45,16 @@ const userSlice = createSlice({
     },
     courseWishlistToggled(state, action) {
       const key = getUserKey(state);
+      const courseId = action.payload;
       const wishlist = state.wishlistByUser[key] || [];
-      state.wishlistByUser[key] = wishlist.includes(action.payload)
-        ? wishlist.filter((id) => id !== action.payload)
-        : [...wishlist, action.payload];
+      const isWishlisted = wishlist.includes(courseId);
+
+      if (isWishlisted) {
+        // A second click removes the course from the wishlist.
+        state.wishlistByUser[key] = wishlist.filter((id) => id !== courseId);
+      } else {
+        state.wishlistByUser[key] = [...wishlist, courseId];
+      }
     },
     coursesEnrolled(state, action) {
       const key = getUserKey(state);

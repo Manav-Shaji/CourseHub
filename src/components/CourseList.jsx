@@ -6,7 +6,7 @@ function CourseList({ courses, wishlist, cart, onToggleWishlist, onAddToCart }) 
   }
 
   return (
-    <div className="row g-4">
+    <div className="row g-3 premium-course-grid">
       {courses.map((course) => (
         <div className="col-12 col-sm-6 col-lg-4 col-xl-3" key={course.id}>
           <CourseCard

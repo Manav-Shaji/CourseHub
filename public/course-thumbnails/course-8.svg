@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 640 400" role="img" aria-label="HTML &amp; CSS Masterclass">
+ <rect width="640" height="400" fill="#442337"/>
+ <path d="M0 306H640M0 334H640M0 362H640M0 390H640" stroke="#ffb477" opacity=".07" />
+ <circle cx="470" cy="188" r="158" fill="#ffb477" opacity=".06"/>
+ <circle cx="470" cy="188" r="137" fill="none" stroke="#ffb477" stroke-opacity=".19" stroke-width="1"/>
+ <path d="M43 58h38" stroke="#ffb477" stroke-width="4" stroke-linecap="round"/>
+ <text x="43" y="87" fill="#ffb477" font-family="system-ui,Arial,sans-serif" font-size="14" font-weight="800" text-anchor="start">COURSEHUB</text>
+ <g color="#ffb477"><rect x="328" y="109" width="218" height="169" rx="12" fill="#ffffff10" stroke="currentColor" stroke-width="3"/><path d="M328 141L546 141" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="343" cy="125" r="4" fill="currentColor"/><circle cx="357" cy="125" r="4" fill="currentColor"/><circle cx="371" cy="125" r="4" fill="currentColor"/><rect x="344" y="155" width="85" height="95" rx="11" fill="#ed7542" stroke="#ffffff" stroke-width="2"/><text x="386.5" y="210.5" fill="#ffffff" font-family="system-ui,Arial,sans-serif" font-size="23" font-weight="700" text-anchor="middle">HTML</text><rect x="439" y="155" width="90" height="95" rx="11" fill="#5179ce" stroke="#ffffff" stroke-width="2"/><text x="484.0" y="210.5" fill="#ffffff" font-family="system-ui,Arial,sans-serif" font-size="23" font-weight="700" text-anchor="middle">CSS</text></g>
+ <text x="43" y="166" fill="#ffffff" font-family="system-ui,Arial,sans-serif" font-size="33" font-weight="800" text-anchor="start">HTML + CSS</text>
+ <text x="43" y="198" fill="#e2f0f1" font-family="system-ui,Arial,sans-serif" font-size="15" font-weight="500" text-anchor="start">The web foundations</text>
+ <path d="M43 225h200" stroke="#ffb477" opacity=".55" stroke-width="2"/>
+ <text x="43" y="354" fill="#ffb477" font-family="system-ui,Arial,sans-serif" font-size="13" font-weight="650" text-anchor="start">COURSE 08</text>
+ </svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 640 400" role="img" aria-label="REST API Development">
+ <rect width="640" height="400" fill="#123d3d"/>
+ <path d="M0 306H640M0 334H640M0 362H640M0 390H640" stroke="#9df5dd" opacity=".07" />
+ <circle cx="470" cy="188" r="158" fill="#9df5dd" opacity=".06"/>
+ <circle cx="470" cy="188" r="137" fill="none" stroke="#9df5dd" stroke-opacity=".19" stroke-width="1"/>
+ <path d="M43 58h38" stroke="#9df5dd" stroke-width="4" stroke-linecap="round"/>
+ <text x="43" y="87" fill="#9df5dd" font-family="system-ui,Arial,sans-serif" font-size="14" font-weight="800" text-anchor="start">COURSEHUB</text>
+ <g color="#9df5dd"><rect x="326" y="110" width="104" height="64" rx="11" fill="#ffffff20" stroke="currentColor" stroke-width="2"/><text x="378.0" y="150.0" fill="currentColor" font-family="system-ui,Arial,sans-serif" font-size="23" font-weight="700" text-anchor="middle">GET</text><rect x="449" y="209" width="104" height="64" rx="11" fill="#ffffff20" stroke="currentColor" stroke-width="2"/><text x="501.0" y="249.0" fill="currentColor" font-family="system-ui,Arial,sans-serif" font-size="23" font-weight="700" text-anchor="middle">POST</text><path d="M430 142L518 142" stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M518 142L518 190" stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M518 190L508 180" stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M518 190L528 180" stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M450 240L356 240" stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M356 240L356 194" stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M356 194L345 205" stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none"/></g>
+ <text x="43" y="166" fill="#ffffff" font-family="system-ui,Arial,sans-serif" font-size="33" font-weight="800" text-anchor="start">REST API</text>
+ <text x="43" y="198" fill="#e2f0f1" font-family="system-ui,Arial,sans-serif" font-size="15" font-weight="500" text-anchor="start">Request and response</text>
+ <path d="M43 225h200" stroke="#9df5dd" opacity=".55" stroke-width="2"/>
+ <text x="43" y="354" fill="#9df5dd" font-family="system-ui,Arial,sans-serif" font-size="13" font-weight="650" text-anchor="start">COURSE 15</text>
+ </svg>

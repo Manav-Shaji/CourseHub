@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 640 400" role="img" aria-label="TypeScript for JavaScript">
+ <rect width="640" height="400" fill="#183764"/>
+ <path d="M0 306H640M0 334H640M0 362H640M0 390H640" stroke="#87bcff" opacity=".07" />
+ <circle cx="470" cy="188" r="158" fill="#87bcff" opacity=".06"/>
+ <circle cx="470" cy="188" r="137" fill="none" stroke="#87bcff" stroke-opacity=".19" stroke-width="1"/>
+ <path d="M43 58h38" stroke="#87bcff" stroke-width="4" stroke-linecap="round"/>
+ <text x="43" y="87" fill="#87bcff" font-family="system-ui,Arial,sans-serif" font-size="14" font-weight="800" text-anchor="start">COURSEHUB</text>
+ <g color="#87bcff"><rect x="351" y="103" width="180" height="170" rx="20" fill="#367fc4" stroke="none" stroke-width="3"/><text x="441" y="219" fill="white" font-family="system-ui,Arial,sans-serif" font-size="82" font-weight="800" text-anchor="middle">TS</text><text x="441" y="245" fill="white" font-family="system-ui,Arial,sans-serif" font-size="17" font-weight="650" text-anchor="middle">type → safe</text></g>
+ <text x="43" y="166" fill="#ffffff" font-family="system-ui,Arial,sans-serif" font-size="33" font-weight="800" text-anchor="start">TYPESCRIPT</text>
+ <text x="43" y="198" fill="#e2f0f1" font-family="system-ui,Arial,sans-serif" font-size="15" font-weight="500" text-anchor="start">Typed JavaScript</text>
+ <path d="M43 225h200" stroke="#87bcff" opacity=".55" stroke-width="2"/>
+ <text x="43" y="354" fill="#87bcff" font-family="system-ui,Arial,sans-serif" font-size="13" font-weight="650" text-anchor="start">COURSE 10</text>
+ </svg>

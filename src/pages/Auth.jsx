@@ -1,10 +1,12 @@
 import { useState } from 'react';
 import { Formik } from 'formik';
 import * as Yup from 'yup';
-import { Alert, Button, Col, Container, Form, Row } from 'react-bootstrap';
+import { Alert, Button, Container, Form } from 'react-bootstrap';
+import { ArrowRight, BookOpen, CheckCircle2, GraduationCap, Layers } from 'lucide-react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { DEMO_ADMIN_EMAIL, userLogin, userRegister } from '../redux/userSlice.js';
+import FormField from '../components/FormField.jsx';
 
 const loginValues = {
   email: '',
@@ -60,9 +62,9 @@ function Auth() {
 
   const handleSubmit = (values) => {
     setMessage('');
+    const email = values.email.trim().toLowerCase();
 
     if (isRegisterPage) {
-      const email = values.email.trim().toLowerCase();
       if (users.some((account) => account.email === email)) {
         setMessage('An account already uses this email.');
         return;
@@ -81,7 +83,6 @@ function Auth() {
       return;
     }
 
-    const email = values.email.trim().toLowerCase();
     const account = users.find(
       (item) => item.email === email && item.password === values.password,
     );
@@ -95,14 +96,30 @@ function Auth() {
   };
 
   return (
-    <Container className="py-5">
-      <Row className="justify-content-center">
-        <Col xs={12} sm={10} md={7} lg={5}>
-          <section className="p-4 p-md-5 border rounded-4 bg-white shadow-sm">
-            <p className="section-eyebrow">CourseHub account</p>
-            <h1 className="h2 mb-4">
-              {isRegisterPage ? 'Create your account' : 'Welcome back'}
-            </h1>
+    <Container className="academy-auth-page py-4 py-lg-5">
+      <div className="academy-auth-layout">
+        <aside className="academy-auth-visual">
+          <div>
+            <div className="academy-auth-brand"><GraduationCap size={24} aria-hidden="true" /> CourseHub</div>
+            <p className="academy-auth-kicker">LEARN AT YOUR OWN PACE</p>
+            <h2>Good things start with curiosity.</h2>
+            <p>Build practical skills, discover new topics, and make progress one course at a time.</p>
+            <div className="academy-auth-art" aria-hidden="true">
+              <img src="/course-thumbnails/course-1.svg" alt="" />
+              <img src="/course-thumbnails/course-3.svg" alt="" />
+              <img src="/course-thumbnails/course-8.svg" alt="" />
+            </div>
+            <div className="academy-auth-benefits">
+              <span><BookOpen size={17} aria-hidden="true" /> Explore courses</span>
+              <span><Layers size={17} aria-hidden="true" /> Save your favourites</span>
+              <span><CheckCircle2 size={17} aria-hidden="true" /> Track your learning</span>
+            </div>
+          </div>
+        </aside>
+        <section className="academy-auth-form">
+            <p className="section-eyebrow">{isRegisterPage ? 'START LEARNING' : 'WELCOME TO COURSEHUB'}</p>
+            <h1>{isRegisterPage ? 'Create your account' : 'Welcome back'}</h1>
+            <p className="academy-auth-description">{isRegisterPage ? 'Your next skill starts here. Create an account to get started.' : 'Sign in to pick up where you left off.'}</p>
 
             {message && <Alert variant="info" role="status">{message}</Alert>}
 
@@ -112,94 +129,37 @@ function Auth() {
               validationSchema={isRegisterPage ? registrationSchema : loginSchema}
               onSubmit={handleSubmit}
             >
-              {({
-                values,
-                errors,
-                touched,
-                handleChange,
-                handleBlur,
-                handleSubmit: submitForm,
-              }) => (
-                <Form noValidate onSubmit={submitForm}>
+              {(form) => (
+                <Form noValidate onSubmit={form.handleSubmit}>
                   {isRegisterPage && (
-                    <Form.Group className="mb-3" controlId="coursehub-name">
-                      <Form.Label>Full name</Form.Label>
-                      <Form.Control
-                        name="name"
-                        autoComplete="name"
-                        value={values.name}
-                        onChange={handleChange}
-                        onBlur={handleBlur}
-                        isInvalid={touched.name && Boolean(errors.name)}
-                      />
-                      <Form.Control.Feedback type="invalid">
-                        {errors.name}
-                      </Form.Control.Feedback>
-                    </Form.Group>
+                    <FormField form={form} name="name" label="Full name"
+                      controlId="coursehub-name" autoComplete="name" placeholder="Your full name" />
                   )}
-                  <Form.Group className="mb-3" controlId="coursehub-email">
-                    <Form.Label>Email</Form.Label>
-                    <Form.Control
-                      type="email"
-                      name="email"
-                      autoComplete="email"
-                      value={values.email}
-                      onChange={handleChange}
-                      onBlur={handleBlur}
-                      isInvalid={touched.email && Boolean(errors.email)}
-                    />
-                    <Form.Control.Feedback type="invalid">
-                      {errors.email}
-                    </Form.Control.Feedback>
-                  </Form.Group>
-                  <Form.Group className="mb-3" controlId="coursehub-password">
-                    <Form.Label>Password</Form.Label>
-                    <Form.Control
-                      type="password"
-                      name="password"
-                      autoComplete={isRegisterPage ? 'new-password' : 'current-password'}
-                      value={values.password}
-                      onChange={handleChange}
-                      onBlur={handleBlur}
-                      isInvalid={touched.password && Boolean(errors.password)}
-                    />
-                    <Form.Control.Feedback type="invalid">
-                      {errors.password}
-                    </Form.Control.Feedback>
-                  </Form.Group>
+                  <FormField form={form} name="email" label="Email"
+                    controlId="coursehub-email" type="email" autoComplete="email" placeholder="you@example.com" />
+                  <FormField form={form} name="password" label="Password"
+                    controlId="coursehub-password" type="password"
+                    autoComplete={isRegisterPage ? 'new-password' : 'current-password'}
+                    placeholder={isRegisterPage ? 'At least 6 characters' : 'Your password'} />
                   {isRegisterPage && (
-                    <Form.Group className="mb-3" controlId="coursehub-confirm-password">
-                      <Form.Label>Confirm password</Form.Label>
-                      <Form.Control
-                        type="password"
-                        name="confirmPassword"
-                        autoComplete="new-password"
-                        value={values.confirmPassword}
-                        onChange={handleChange}
-                        onBlur={handleBlur}
-                        isInvalid={
-                          touched.confirmPassword && Boolean(errors.confirmPassword)
-                        }
-                      />
-                      <Form.Control.Feedback type="invalid">
-                        {errors.confirmPassword}
-                      </Form.Control.Feedback>
-                    </Form.Group>
+                    <FormField form={form} name="confirmPassword" label="Confirm password"
+                      controlId="coursehub-confirm-password" type="password"
+                      autoComplete="new-password" placeholder="Enter your password again" />
                   )}
-                  <Button type="submit" className="w-100">
-                    {isRegisterPage ? 'Create account' : 'Sign in'}
+                  <Button type="submit" className="academy-auth-submit w-100">
+                    {isRegisterPage ? 'Create account' : 'Sign in'} <ArrowRight size={18} aria-hidden="true" />
                   </Button>
                 </Form>
               )}
             </Formik>
 
-            <p className="text-center mt-3 mb-0">
+            <p className="academy-auth-switch text-center mt-4 mb-0">
               {isRegisterPage
                 ? 'Already have an account? '
                 : "Don't have an account? "}
               <button
                 type="button"
-                className="btn btn-link p-0 align-baseline"
+                className="academy-auth-switch-button btn btn-link p-0 align-baseline"
                 onClick={() =>
                   switchMode(isRegisterPage ? 'login' : 'register')
                 }
@@ -207,14 +167,8 @@ function Auth() {
                 {isRegisterPage ? 'Sign in' : 'Register'}
               </button>
             </p>
-            <p className="small text-muted mt-3 mb-0">
-              Demo only: account details are stored in this browser and are
-              not secure authentication.
-            </p>
-            <p className="small text-muted mt-2 mb-0">Demo administrator: {DEMO_ADMIN_EMAIL}</p>
-          </section>
-        </Col>
-      </Row>
+        </section>
+      </div>
     </Container>
   );
 }

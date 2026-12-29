@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 import {
@@ -16,21 +16,39 @@ const courseFields = [
   ["durationHours", "Duration (hours)", "number"],
   ["price", "Price", "number"],
   ["originalPrice", "Original price", "number"],
-  ["image", "Image URL", "url"],
+  ["image", "Image path or URL", "text"],
 ];
+
+// Read the input values and preserve existing course metadata during an edit.
+function readCourseForm(formData, editingCourse) {
+  const course = Object.fromEntries(formData.entries());
+  course.durationHours = Number(course.durationHours);
+  course.price = Number(course.price);
+  course.originalPrice = Number(course.originalPrice);
+  course.description = String(formData.get("description")).trim();
+  course.isAvailable = formData.get("isAvailable") === "on";
+  course.hasCertificate = formData.get("hasCertificate") === "on";
+  course.rating = editingCourse?.rating ?? 4.5;
+  course.enrolledStudents = editingCourse?.enrolledStudents ?? 0;
+  course.isBestseller = editingCourse?.isBestseller ?? false;
+  course.isNew = editingCourse?.isNew ?? true;
+  course.tags = editingCourse?.tags ?? [course.category.toLowerCase()];
+  course.curriculum = editingCourse?.curriculum ?? [
+    "Introduction",
+    "Core concepts",
+    "Practical exercises",
+  ];
+  return course;
+}
 
 function CourseManagement({ courses, editingId }) {
   const dispatch = useDispatch();
   const currentUser = useSelector((state) => state.user.currentUser);
-  const visibleCourses = useMemo(
-    () =>
-      currentUser?.role === "admin"
-        ? courses
-        : courses.filter(
-            (course) => course.sellerEmail === currentUser?.email,
-          ),
-    [courses, currentUser?.email, currentUser?.role],
-  );
+  // Admins see all courses; instructors only see their own listings.
+  let visibleCourses = courses;
+  if (currentUser?.role !== "admin") {
+    visibleCourses = courses.filter((course) => course.sellerEmail === currentUser?.email);
+  }
   const [editingCourse, setEditingCourse] = useState(() =>
     editingId
       ? visibleCourses.find(
@@ -42,24 +60,12 @@ function CourseManagement({ courses, editingId }) {
 
   const handleSubmit = (event) => {
     event.preventDefault();
+    if (editingCourse && !visibleCourses.some((course) => course.id === editingCourse.id)) {
+      setMessage("This course is not available to your account.");
+      return;
+    }
     const formData = new FormData(event.currentTarget);
-    const course = Object.fromEntries(formData.entries());
-    course.durationHours = Number(course.durationHours);
-    course.price = Number(course.price);
-    course.originalPrice = Number(course.originalPrice);
-    course.description = String(formData.get("description")).trim();
-    course.isAvailable = formData.get("isAvailable") === "on";
-    course.hasCertificate = formData.get("hasCertificate") === "on";
-    course.rating = editingCourse?.rating ?? 4.5;
-    course.enrolledStudents = editingCourse?.enrolledStudents ?? 0;
-    course.isBestseller = editingCourse?.isBestseller ?? false;
-    course.isNew = editingCourse?.isNew ?? true;
-    course.tags = editingCourse?.tags ?? [course.category.toLowerCase()];
-    course.curriculum = editingCourse?.curriculum ?? [
-      "Introduction",
-      "Core concepts",
-      "Practical exercises",
-    ];
+    const course = readCourseForm(formData, editingCourse);
 
     if (editingCourse) {
       dispatch(courseUpdated({ ...editingCourse, ...course }));
@@ -72,11 +78,22 @@ function CourseManagement({ courses, editingId }) {
   };
 
   const handleDelete = (course) => {
+    if (!visibleCourses.some((item) => item.id === course.id)) return;
     if (window.confirm(`Remove "${course.title}" from the catalog?`)) {
       dispatch(courseDeleted(course.id));
       setMessage("Course removed from the catalog.");
     }
   };
+
+  if (editingId && !visibleCourses.some((course) => String(course.id) === String(editingId))) {
+    return (
+      <main className="container py-4">
+        <h1>Course not found</h1>
+        <p>This course is not available to your account.</p>
+        <Link to="/courses/manage">Back to catalog</Link>
+      </main>
+    );
+  }
 
   return (
     <main className="container py-4">

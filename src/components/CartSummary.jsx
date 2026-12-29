@@ -1,4 +1,5 @@
 import { Button, Card } from 'react-bootstrap';
+import { ArrowRight, CheckCircle2, ReceiptText } from 'lucide-react';
 
 function CartSummary({ cart, onCheckout }) {
   const courseCount = cart.length;
@@ -7,16 +8,18 @@ function CartSummary({ cart, onCheckout }) {
   const originalTotal = cart.reduce((sum, course) => sum + course.originalPrice, 0);
 
   return (
-    <Card className="border-0 shadow-sm">
+    <Card className="cart-summary-card">
       <Card.Body>
-        <h5 className="mb-3">Enrollment Summary</h5>
-        <div className="d-flex justify-content-between mb-2"><span>Courses</span><span>{courseCount}</span></div>
-        <div className="d-flex justify-content-between mb-2"><span>Original price</span><span>₹{originalTotal.toLocaleString("en-IN")}</span></div>
-        <div className="d-flex justify-content-between mb-2 text-success"><span>Discount</span><span>− ₹{discount.toLocaleString("en-IN")}</span></div>
-        <hr />
-        <div className="d-flex justify-content-between fw-bold fs-5 mb-3"><span>Total</span><span>₹{subtotal.toLocaleString("en-IN")}</span></div>
-        <Button className="w-100" disabled={!courseCount} onClick={onCheckout}>Continue to enrollment</Button>
-        <p className="small text-muted mt-2 mb-0">Enrollment is simulated locally; no payment is processed.</p>
+        <div className="cart-summary-heading"><ReceiptText size={21} aria-hidden="true" /><h2>Enrollment summary</h2></div>
+        <div className="cart-summary-lines">
+          <div><span>Courses</span><span>{courseCount}</span></div>
+          <div><span>Original price</span><span>₹{originalTotal.toLocaleString("en-IN")}</span></div>
+          <div className="cart-summary-discount"><span>Discount</span><span>− ₹{discount.toLocaleString("en-IN")}</span></div>
+        </div>
+        <div className="cart-summary-total"><span>Total</span><strong>₹{subtotal.toLocaleString("en-IN")}</strong></div>
+        {discount > 0 && <p className="cart-savings"><CheckCircle2 size={17} aria-hidden="true" /> You save ₹{discount.toLocaleString("en-IN")} on these courses.</p>}
+        <Button className="cart-primary-button w-100" disabled={!courseCount} onClick={onCheckout}>Continue to enrollment <ArrowRight size={17} aria-hidden="true" /></Button>
+        <p className="cart-summary-note">Enrollment is simulated locally; no payment is processed.</p>
       </Card.Body>
     </Card>
   );

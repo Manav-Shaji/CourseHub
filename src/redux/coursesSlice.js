@@ -6,7 +6,12 @@ const coursesSlice = createSlice({
   initialState: starterCourses,
   reducers: {
     courseAdded(state, action) {
-      state.push({ ...action.payload, id: Math.max(Date.now(), ...state.map((course) => course.id + 1)) });
+      // Choose a new id that is greater than the ids already in the catalog.
+      let nextId = Date.now();
+      for (const course of state) {
+        nextId = Math.max(nextId, course.id + 1);
+      }
+      state.push({ ...action.payload, id: nextId });
     },
     courseUpdated(state, action) {
       const index = state.findIndex((course) => course.id === action.payload.id);

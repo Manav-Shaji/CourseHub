@@ -1,17 +1,11 @@
 import { Button, Col, Form, Row } from 'react-bootstrap';
+import { countActiveFilters } from '../utils/courseFilters.js';
 
 function FilterPanel({ categories, filters, onChange, onReset }) {
   const handleFilterChange = (event) => {
     onChange(event.target.name, event.target.value);
   };
-  let activeFilterCount = 0;
-  if (filters.category) activeFilterCount += 1;
-  if (filters.level) activeFilterCount += 1;
-  if (filters.priceType !== 'all') activeFilterCount += 1;
-  if (filters.rating !== '0') activeFilterCount += 1;
-  if (filters.minDuration) activeFilterCount += 1;
-  if (filters.maxDuration) activeFilterCount += 1;
-  if (filters.language) activeFilterCount += 1;
+  const activeFilterCount = countActiveFilters(filters);
 
   return (
     <section className="filter-panel" aria-labelledby="filters-heading">

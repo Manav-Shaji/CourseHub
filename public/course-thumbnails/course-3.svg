@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 640 400" role="img" aria-label="Node.js &amp; Express API">
+ <rect width="640" height="400" fill="#183c2e"/>
+ <path d="M0 306H640M0 334H640M0 362H640M0 390H640" stroke="#9ee676" opacity=".07" />
+ <circle cx="470" cy="188" r="158" fill="#9ee676" opacity=".06"/>
+ <circle cx="470" cy="188" r="137" fill="none" stroke="#9ee676" stroke-opacity=".19" stroke-width="1"/>
+ <path d="M43 58h38" stroke="#9ee676" stroke-width="4" stroke-linecap="round"/>
+ <text x="43" y="87" fill="#9ee676" font-family="system-ui,Arial,sans-serif" font-size="14" font-weight="800" text-anchor="start">COURSEHUB</text>
+ <g color="#9ee676"><rect x="364" y="105" width="150" height="59" rx="11" fill="#ffffff12" stroke="currentColor" stroke-width="3"/><rect x="364" y="176" width="150" height="59" rx="11" fill="#ffffff12" stroke="currentColor" stroke-width="3"/><circle cx="386" cy="134" r="5" fill="currentColor"/><circle cx="386" cy="205" r="5" fill="currentColor"/><path d="M408 134L487 134" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M408 205L487 205" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M439 235L439 270" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="439" cy="275" r="8" fill="currentColor"/></g>
+ <text x="43" y="166" fill="#ffffff" font-family="system-ui,Arial,sans-serif" font-size="26" font-weight="800" text-anchor="start">NODE + EXPRESS</text>
+ <text x="43" y="198" fill="#e2f0f1" font-family="system-ui,Arial,sans-serif" font-size="15" font-weight="500" text-anchor="start">Server-side APIs</text>
+ <path d="M43 225h200" stroke="#9ee676" opacity=".55" stroke-width="2"/>
+ <text x="43" y="354" fill="#9ee676" font-family="system-ui,Arial,sans-serif" font-size="13" font-weight="650" text-anchor="start">COURSE 03</text>
+ </svg>

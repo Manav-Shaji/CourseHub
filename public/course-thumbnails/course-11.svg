@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 640 400" role="img" aria-label="Next.js Web Development">
+ <rect width="640" height="400" fill="#20252e"/>
+ <path d="M0 306H640M0 334H640M0 362H640M0 390H640" stroke="#f4f4f5" opacity=".07" />
+ <circle cx="470" cy="188" r="158" fill="#f4f4f5" opacity=".06"/>
+ <circle cx="470" cy="188" r="137" fill="none" stroke="#f4f4f5" stroke-opacity=".19" stroke-width="1"/>
+ <path d="M43 58h38" stroke="#f4f4f5" stroke-width="4" stroke-linecap="round"/>
+ <text x="43" y="87" fill="#f4f4f5" font-family="system-ui,Arial,sans-serif" font-size="14" font-weight="800" text-anchor="start">COURSEHUB</text>
+ <g color="#f4f4f5"><circle cx="438" cy="187" r="95" fill="#f5f5f5"/><text x="438" y="214" fill="#20252e" font-family="system-ui,Arial,sans-serif" font-size="98" font-weight="800" text-anchor="middle">N</text><path d="M467 162L501 230" stroke="#888" stroke-width="4" stroke-linecap="round" fill="none"/></g>
+ <text x="43" y="166" fill="#ffffff" font-family="system-ui,Arial,sans-serif" font-size="33" font-weight="800" text-anchor="start">NEXT.JS</text>
+ <text x="43" y="198" fill="#e2f0f1" font-family="system-ui,Arial,sans-serif" font-size="15" font-weight="500" text-anchor="start">Web development</text>
+ <path d="M43 225h200" stroke="#f4f4f5" opacity=".55" stroke-width="2"/>
+ <text x="43" y="354" fill="#f4f4f5" font-family="system-ui,Arial,sans-serif" font-size="13" font-weight="650" text-anchor="start">COURSE 11</text>
+ </svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 640 400" role="img" aria-label="Full Stack MERN Project">
+ <rect width="640" height="400" fill="#113d43"/>
+ <path d="M0 306H640M0 334H640M0 362H640M0 390H640" stroke="#8ae4d5" opacity=".07" />
+ <circle cx="470" cy="188" r="158" fill="#8ae4d5" opacity=".06"/>
+ <circle cx="470" cy="188" r="137" fill="none" stroke="#8ae4d5" stroke-opacity=".19" stroke-width="1"/>
+ <path d="M43 58h38" stroke="#8ae4d5" stroke-width="4" stroke-linecap="round"/>
+ <text x="43" y="87" fill="#8ae4d5" font-family="system-ui,Arial,sans-serif" font-size="14" font-weight="800" text-anchor="start">COURSEHUB</text>
+ <g color="#8ae4d5"><path d="M386 145L488 145" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M386 145L386 238" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M488 145L488 238" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M386 238L488 238" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/><rect x="346" y="108" width="82" height="72" rx="11" fill="#ffffff20" stroke="currentColor" stroke-width="2"/><text x="387.0" y="152.0" fill="currentColor" font-family="system-ui,Arial,sans-serif" font-size="23" font-weight="700" text-anchor="middle">M</text><rect x="446" y="108" width="82" height="72" rx="11" fill="#ffffff20" stroke="currentColor" stroke-width="2"/><text x="487.0" y="152.0" fill="currentColor" font-family="system-ui,Arial,sans-serif" font-size="23" font-weight="700" text-anchor="middle">E</text><rect x="346" y="203" width="82" height="72" rx="11" fill="#ffffff20" stroke="currentColor" stroke-width="2"/><text x="387.0" y="247.0" fill="currentColor" font-family="system-ui,Arial,sans-serif" font-size="23" font-weight="700" text-anchor="middle">R</text><rect x="446" y="203" width="82" height="72" rx="11" fill="#ffffff20" stroke="currentColor" stroke-width="2"/><text x="487.0" y="247.0" fill="currentColor" font-family="system-ui,Arial,sans-serif" font-size="23" font-weight="700" text-anchor="middle">N</text></g>
+ <text x="43" y="166" fill="#ffffff" font-family="system-ui,Arial,sans-serif" font-size="33" font-weight="800" text-anchor="start">MERN STACK</text>
+ <text x="43" y="198" fill="#e2f0f1" font-family="system-ui,Arial,sans-serif" font-size="15" font-weight="500" text-anchor="start">Full-stack project</text>
+ <path d="M43 225h200" stroke="#8ae4d5" opacity=".55" stroke-width="2"/>
+ <text x="43" y="354" fill="#8ae4d5" font-family="system-ui,Arial,sans-serif" font-size="13" font-weight="650" text-anchor="start">COURSE 07</text>
+ </svg>

@@ -2,12 +2,12 @@ import { Outlet } from "react-router-dom";
 import InstructorNavbar from "../Admin/components/InstructorNavbar.jsx";
 import InstructorSideNavbar from "../Admin/components/InstructorSideNavbar.jsx";
 
-function InstructorLayout(props) {
+function InstructorLayout({ student = false }) {
   return (
-    <div className="d-flex">
-      <InstructorSideNavbar />
-      <div className="flex-grow-1" style={{ minWidth: 0 }}>
-        <InstructorNavbar {...props} />
+    <div className="dashboard-shell">
+      <InstructorSideNavbar key={student ? "student" : "instructor"} student={student} />
+      <div className="dashboard-content">
+        <InstructorNavbar />
         <Outlet />
       </div>
     </div>
