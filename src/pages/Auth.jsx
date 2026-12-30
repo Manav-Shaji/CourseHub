@@ -105,9 +105,9 @@ function Auth() {
             <h2>Good things start with curiosity.</h2>
             <p>Build practical skills, discover new topics, and make progress one course at a time.</p>
             <div className="academy-auth-art" aria-hidden="true">
-              <img src="/course-thumbnails/course-1.svg" alt="" />
-              <img src="/course-thumbnails/course-3.svg" alt="" />
-              <img src="/course-thumbnails/course-8.svg" alt="" />
+              <img src="/course-thumbnails/course-1.svg" alt="" decoding="async" />
+              <img src="/course-thumbnails/course-3.svg" alt="" decoding="async" />
+              <img src="/course-thumbnails/course-8.svg" alt="" decoding="async" />
             </div>
             <div className="academy-auth-benefits">
               <span><BookOpen size={17} aria-hidden="true" /> Explore courses</span>

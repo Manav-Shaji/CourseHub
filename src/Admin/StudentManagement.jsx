@@ -1,12 +1,15 @@
 import { useDispatch, useSelector } from "react-redux";
 import { changeUserRole } from "../redux/userSlice.js";
 
+
+const EMPTY_LIST = [];
+
 const ROLES = ["user", "seller", "admin"];
 
 function StudentManagement() {
   const dispatch = useDispatch();
   const users = useSelector((state) =>
-    state.user.users || state.user.accounts || [],
+    state.user.users || state.user.accounts || EMPTY_LIST,
   );
 
   return (

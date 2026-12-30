@@ -1,32 +1,36 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { BrowserRouter, Navigate, Outlet, Route, Routes } from 'react-router-dom';
 import { Container, Toast, ToastContainer } from 'react-bootstrap';
 import Navbar from './components/Navbar';
 import Home from './pages/Home';
-import Wishlist from './components/Wishlist';
-import MyLearning from './pages/MyLearning.jsx';
-import CourseDetails from './pages/CourseDetails';
-import Cart from './pages/Cart';
 import './App.css';
-import Auth from './pages/Auth';
-import Profile from './pages/Profile';
-import StudentDashboard from './pages/StudentDashboard.jsx';
-import EnrollmentCheckout from './pages/EnrollmentCheckout.jsx';
-import EnrollmentSuccess from './pages/EnrollmentSuccess.jsx';
 import {
   courseWishlistToggled,
   coursesEnrolled as enrollCourses,
   enrollmentRecorded,
 } from './redux/userSlice.js';
 import InstructorLayout from "./Layouts/InstructorLayout.jsx";
-import InstructorDashboard from "./Admin/InstructorDashboard.jsx";
-import StudentManagement from "./Admin/StudentManagement.jsx";
-import CourseManagement from "./Admin/CourseManagement.jsx";
-import CourseEditor from "./Admin/CourseEditor.jsx";
 import Protect from './utils/Protect';
 import Unauthorized from './pages/Unauthorized';
 import { loadFromStorage } from './redux/store.js';
+
+const EMPTY_LIST = [];
+
+// Load other pages only when the user opens them.
+const Wishlist = lazy(() => import("./components/Wishlist"));
+const MyLearning = lazy(() => import("./pages/MyLearning.jsx"));
+const CourseDetails = lazy(() => import("./pages/CourseDetails"));
+const Cart = lazy(() => import("./pages/Cart"));
+const Auth = lazy(() => import("./pages/Auth"));
+const Profile = lazy(() => import("./pages/Profile"));
+const StudentDashboard = lazy(() => import("./pages/StudentDashboard.jsx"));
+const EnrollmentCheckout = lazy(() => import("./pages/EnrollmentCheckout.jsx"));
+const EnrollmentSuccess = lazy(() => import("./pages/EnrollmentSuccess.jsx"));
+const InstructorDashboard = lazy(() => import("./Admin/InstructorDashboard.jsx"));
+const StudentManagement = lazy(() => import("./Admin/StudentManagement.jsx"));
+const CourseManagement = lazy(() => import("./Admin/CourseManagement.jsx"));
+const CourseEditor = lazy(() => import("./Admin/CourseEditor.jsx"));
 
 const CART_STORAGE_KEY = 'coursehub-cart';
 
@@ -71,8 +75,8 @@ function AppContent() {
   const user = useSelector((state) => state.user.currentUser);
   const courses = useSelector((state) => state.courses);
   const userKey = user?.email || 'guest';
-  const wishlist = useSelector((state) => state.user.wishlistByUser[userKey] || []);
-  const enrolledCourses = useSelector((state) => state.user.enrolledByUser[userKey] || []);
+  const wishlist = useSelector((state) => state.user.wishlistByUser[userKey] || EMPTY_LIST);
+  const enrolledCourses = useSelector((state) => state.user.enrolledByUser[userKey] || EMPTY_LIST);
   const [cart, setCart] = useState(() =>
     findCatalogCourses(loadFromStorage(CART_STORAGE_KEY, []), courses),
   );
@@ -121,136 +125,138 @@ function AppContent() {
   };
 
   return (
-      <Routes>
-        <Route element={
-          <PublicLayout
-            cartCount={cart.length}
-            wishlistCount={wishlist.length}
-            enrolledCount={enrolledCourses.length}
-            notice={notice}
-            onCloseNotice={() => setNotice('')}
-          />
-        }>
-          <Route
-            path="/"
-            element={
-              <Home
-                courses={courses}
-                wishlist={wishlist}
-                cart={cart}
-                onToggleWishlist={toggleWishlist}
-                onAddToCart={addToCart}
-              />
-            }
-          />
-          <Route
-            path="/course/:id"
-            element={<CourseDetails courses={courses} cart={cart} onAddToCart={addToCart} />}
-          />
-          <Route path="/wishlist" element={
-            <Container className="catalog-page premium-course-home course-library-page py-4 py-lg-5">
-              <Wishlist courses={courses} wishlist={wishlist} cart={cart}
-                onToggleWishlist={toggleWishlist} onAddToCart={addToCart} />
-            </Container>
-          } />
-          <Route path="/my-learning" element={<MyLearning enrolledCourses={enrolledCourses} />} />
-          <Route
-            path="/cart"
-            element={
-              <Cart cart={cart} onRemove={removeFromCart} />
-            }
-          />
-          <Route element={<Protect allowedRoles={["user", "seller", "admin"]} />}>
+      <Suspense fallback={<div className="route-loading" role="status">Loading page...</div>}>
+        <Routes>
+          <Route element={
+            <PublicLayout
+              cartCount={cart.length}
+              wishlistCount={wishlist.length}
+              enrolledCount={enrolledCourses.length}
+              notice={notice}
+              onCloseNotice={() => setNotice('')}
+            />
+          }>
             <Route
-              path="/enrollment/checkout"
+              path="/"
               element={
-                <EnrollmentCheckout
+                <Home
+                  courses={courses}
+                  wishlist={wishlist}
                   cart={cart}
-                  courses={courses}
-                  onCompleteEnrollment={enroll}
+                  onToggleWishlist={toggleWishlist}
+                  onAddToCart={addToCart}
                 />
               }
             />
             <Route
-              path="/enrollment-success/:enrollmentId"
-              element={<EnrollmentSuccess />}
+              path="/course/:id"
+              element={<CourseDetails courses={courses} cart={cart} onAddToCart={addToCart} />}
             />
-          </Route>
-          <Route
-            path="/profile"
-            element={
-              <Profile enrolledCourses={enrolledCourses} />
-            }
-          />
-          <Route path="/unauthorized" element={<Unauthorized />} />
-          <Route path="/login" element={<Auth />} />
-          <Route path="/register" element={<Auth />} />
-          <Route
-            path="*"
-            element={
-              <main className="container py-5">
-                <h2>Page not found</h2>
-              </main>
-            }
-          />
-        </Route>
-        <Route element={<Protect allowedRoles={["user", "seller", "admin"]} />}>
-          <Route element={<InstructorLayout student />}>
-            <Route path="/student/dashboard" element={<StudentDashboard />} />
-            <Route path="/student/enrollments" element={<StudentDashboard history />} />
-          </Route>
-        </Route>
-        <Route element={<Protect allowedRoles={["admin", "seller"]} />}>
-          <Route element={<InstructorLayout />}>
+            <Route path="/wishlist" element={
+              <Container className="catalog-page premium-course-home course-library-page py-4 py-lg-5">
+                <Wishlist courses={courses} wishlist={wishlist} cart={cart}
+                  onToggleWishlist={toggleWishlist} onAddToCart={addToCart} />
+              </Container>
+            } />
+            <Route path="/my-learning" element={<MyLearning enrolledCourses={enrolledCourses} />} />
             <Route
-              path="/instructor/dashboard"
+              path="/cart"
               element={
-                <InstructorDashboard
-                  courses={courses}
-                />
+                <Cart cart={cart} onRemove={removeFromCart} />
               }
             />
-            <Route
-              path="/courses/manage"
-              element={<CourseManagement courses={courses} />}
-            />
-            <Route
-              path="/courses/add"
-              element={<CourseManagement courses={courses} />}
-            />
-            <Route
-              path="/courses/:id/edit"
-              element={<CourseEditor courses={courses} />}
-            />
-            <Route element={<Protect allowedRoles={["admin"]} />}>
+            <Route element={<Protect allowedRoles={["user", "seller", "admin"]} />}>
               <Route
-                path="/admin/students"
-                element={<StudentManagement />}
+                path="/enrollment/checkout"
+                element={
+                  <EnrollmentCheckout
+                    cart={cart}
+                    courses={courses}
+                    onCompleteEnrollment={enroll}
+                  />
+                }
+              />
+              <Route
+                path="/enrollment-success/:enrollmentId"
+                element={<EnrollmentSuccess />}
               />
             </Route>
             <Route
-              path="/dashboard"
-              element={<Navigate to="/instructor/dashboard" replace />}
+              path="/profile"
+              element={
+                <Profile enrolledCourses={enrolledCourses} />
+              }
             />
+            <Route path="/unauthorized" element={<Unauthorized />} />
+            <Route path="/login" element={<Auth />} />
+            <Route path="/register" element={<Auth />} />
             <Route
-              path="/product/list"
-              element={<Navigate to="/courses/manage" replace />}
-            />
-            <Route
-              path="/product/add"
-              element={<Navigate to="/courses/add" replace />}
-            />
-            <Route
-              path="/admin/users"
-              element={<Navigate to="/admin/students" replace />}
-            />
-            <Route
-              path="/admin"
-              element={<Navigate to="/instructor/dashboard" replace />}
+              path="*"
+              element={
+                <main className="container py-5">
+                  <h2>Page not found</h2>
+                </main>
+              }
             />
           </Route>
-        </Route>
-      </Routes>
+          <Route element={<Protect allowedRoles={["user", "seller", "admin"]} />}>
+            <Route element={<InstructorLayout student />}>
+              <Route path="/student/dashboard" element={<StudentDashboard />} />
+              <Route path="/student/enrollments" element={<StudentDashboard history />} />
+            </Route>
+          </Route>
+          <Route element={<Protect allowedRoles={["admin", "seller"]} />}>
+            <Route element={<InstructorLayout />}>
+              <Route
+                path="/instructor/dashboard"
+                element={
+                  <InstructorDashboard
+                    courses={courses}
+                  />
+                }
+              />
+              <Route
+                path="/courses/manage"
+                element={<CourseManagement courses={courses} />}
+              />
+              <Route
+                path="/courses/add"
+                element={<CourseManagement courses={courses} />}
+              />
+              <Route
+                path="/courses/:id/edit"
+                element={<CourseEditor courses={courses} />}
+              />
+              <Route element={<Protect allowedRoles={["admin"]} />}>
+                <Route
+                  path="/admin/students"
+                  element={<StudentManagement />}
+                />
+              </Route>
+              <Route
+                path="/dashboard"
+                element={<Navigate to="/instructor/dashboard" replace />}
+              />
+              <Route
+                path="/product/list"
+                element={<Navigate to="/courses/manage" replace />}
+              />
+              <Route
+                path="/product/add"
+                element={<Navigate to="/courses/add" replace />}
+              />
+              <Route
+                path="/admin/users"
+                element={<Navigate to="/admin/students" replace />}
+              />
+              <Route
+                path="/admin"
+                element={<Navigate to="/instructor/dashboard" replace />}
+              />
+            </Route>
+          </Route>
+        </Routes>
+      </Suspense>
   );
 }
 

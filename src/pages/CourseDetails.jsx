@@ -43,7 +43,7 @@ function CourseDetails({ courses, onAddToCart, cart }) {
 
       <article className="course-product" aria-labelledby="course-title">
         <div className="course-product__visual">
-          <img src={course.image} alt="" className="course-product__image" />
+          <img src={course.image} alt="" className="course-product__image" decoding="async" />
           <div className="course-product__badges">
             {course.isBestseller && <Badge bg="warning" text="dark">Bestseller</Badge>}
             {course.isNew && <Badge bg="success">New</Badge>}

@@ -76,3 +76,11 @@ img { max-width: 100%; }
   background-color: #0b6b62;
   border-color: #0b6b62;
 }
+
+/* Feedback while a page is being downloaded. */
+.route-loading {
+  display: grid;
+  min-height: 45vh;
+  place-items: center;
+  color: inherit;
+}

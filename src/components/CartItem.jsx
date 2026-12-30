@@ -11,7 +11,7 @@ function CartItem({ course, onRemove }) {
     <Card className="cart-course-card">
       <Card.Body className="cart-course-body">
         <Link to={`/course/${course.id}`} className="cart-course-cover" aria-label={`Open ${course.title}`}>
-          <img src={course.image} alt="" className="cart-course-image" />
+          <img src={course.image} alt="" className="cart-course-image"  loading="lazy" decoding="async" />
         </Link>
         <div className="cart-course-copy">
           <span className="cart-category">{course.category}</span>

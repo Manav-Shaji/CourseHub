@@ -88,24 +88,33 @@ const store = configureStore({
 });
 let currentTheme = store.getState().theme.mode;
 document.documentElement.dataset.theme = currentTheme;
-// Redux calls this function after a state change.
+// Save only the data that changed after an action.
+let previousState = null;
+
 function saveStoreState() {
   const state = store.getState();
   const { users, currentUser } = state.user;
-  localStorage.setItem(ACCOUNTS_STORAGE_KEY, JSON.stringify(users));
-  localStorage.setItem(WISHLIST_STORAGE_KEY, JSON.stringify(state.user.wishlistByUser));
-  localStorage.setItem(ENROLLED_STORAGE_KEY, JSON.stringify(state.user.enrolledByUser));
-  localStorage.setItem(
-    ENROLLMENT_RECORDS_STORAGE_KEY,
-    JSON.stringify(state.user.enrollmentRecordsByUser),
-  );
-  if (currentUser) {
-    localStorage.setItem(SESSION_STORAGE_KEY, currentUser.email);
-  } else {
-    localStorage.removeItem(SESSION_STORAGE_KEY);
+  if (state.user !== previousState?.user) {
+    localStorage.setItem(ACCOUNTS_STORAGE_KEY, JSON.stringify(users));
+    localStorage.setItem(WISHLIST_STORAGE_KEY, JSON.stringify(state.user.wishlistByUser));
+    localStorage.setItem(ENROLLED_STORAGE_KEY, JSON.stringify(state.user.enrolledByUser));
+    localStorage.setItem(
+      ENROLLMENT_RECORDS_STORAGE_KEY,
+      JSON.stringify(state.user.enrollmentRecordsByUser),
+    );
+    if (currentUser) {
+      localStorage.setItem(SESSION_STORAGE_KEY, currentUser.email);
+    } else {
+      localStorage.removeItem(SESSION_STORAGE_KEY);
+    }
   }
-  localStorage.setItem("coursehub-theme", state.theme.mode);
-  localStorage.setItem(CATALOG_STORAGE_KEY, JSON.stringify(state.courses));
+  if (state.theme !== previousState?.theme) {
+    localStorage.setItem("coursehub-theme", state.theme.mode);
+  }
+  if (state.courses !== previousState?.courses) {
+    localStorage.setItem(CATALOG_STORAGE_KEY, JSON.stringify(state.courses));
+  }
+  previousState = state;
 
   if (state.theme.mode !== currentTheme) {
     currentTheme = state.theme.mode;

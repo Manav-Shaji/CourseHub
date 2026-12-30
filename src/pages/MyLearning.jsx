@@ -22,7 +22,7 @@ function MyLearning({ enrolledCourses }) {
           <Row className="g-3">{enrolledCourses.map(course => (
             <Col xs={12} md={6} lg={4} key={course.id}>
               <Card className="learning-card h-100">
-                <Card.Img variant="top" src={course.image} alt="" className="learning-course-image" />
+                <Card.Img variant="top" src={course.image} alt="" className="learning-course-image"  loading="lazy" decoding="async" />
                 <Card.Body className="d-flex flex-column">
                   <Badge bg="success" className="align-self-start mb-2">Enrolled</Badge>
                   <h2 className="h5">{course.title}</h2>

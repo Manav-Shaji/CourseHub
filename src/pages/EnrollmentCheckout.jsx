@@ -27,7 +27,7 @@ function EnrollmentSummary({ pricedCart, totals, isSubmitting }) {
       <h2>Enrollment summary</h2>
       {pricedCart.map((course) => (
         <div className="enrollment-course" key={course.id}>
-          <img src={course.image} alt={course.title} />
+          <img src={course.image} alt={course.title}  loading="lazy" decoding="async" />
           <div>
             <strong>{course.title}</strong>
             <span>{course.instructor}</span>
